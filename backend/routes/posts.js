@@ -4,13 +4,15 @@ const auth = require('../middleware/auth');
 
 const router = express.Router();
 
-// feed - andari posts, 10 at a time
+// feed - andari posts, 10 at a time (cursor pagination)
 router.get('/', async (req, res) => {
   try {
-    const page = parseInt(req.query.page) || 1;
-    const posts = await Post.find().sort({ createdAt: -1 }).skip((page - 1) * 10).limit(10);
-    const total = await Post.countDocuments();
-    res.json({ posts, hasMore: page * 10 < total });
+    const filter = req.query.before ? { _id: { $lt: req.query.before } } : {};
+    // 11 techukuni, inka posts unnayo ledo chusthundi
+    const found = await Post.find(filter).sort({ _id: -1 }).limit(11);
+    const posts = found.slice(0, 10);
+    const nextCursor = found.length > 10 ? posts[9]._id : null;
+    res.json({ posts, nextCursor });
   } catch (err) {
     res.status(500).json({ message: 'Server error' });
   }

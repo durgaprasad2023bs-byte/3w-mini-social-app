@@ -23,6 +23,12 @@ router.post('/signup', async (req, res) => {
       return res.status(400).json({ message: 'Email already registered' });
     }
 
+    // same username unte likes kalisipothayi
+    const taken = await User.findOne({ username });
+    if (taken) {
+      return res.status(400).json({ message: 'Username already taken' });
+    }
+
     const hashed = await bcrypt.hash(password, 10);
     const user = await User.create({ username, email, password: hashed });
 
