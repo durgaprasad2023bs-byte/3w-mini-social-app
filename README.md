@@ -1,8 +1,8 @@
 # 3W Internship Task 1 - Mini Social Post App
 
 ## Live Demo
-- Frontend: <your Vercel URL>
-- Backend: <your Render URL>
+https://3w-mini-social-app-nine.vercel.app
+https://threew-mini-social-app.onrender.com
 
 ## Features
 - Signup and login with email and password
